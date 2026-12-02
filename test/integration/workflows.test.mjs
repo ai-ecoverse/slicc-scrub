@@ -12,7 +12,7 @@ const version = pkg.devDependencies['@ai-ecoverse/slicc-shared-web'];
 test('CI is one caller of slicc-shared-web pipeline.yml, at the devDependency version', async () => {
   assert.deepEqual(await readdir(new URL('../../.github/', import.meta.url)), ['workflows']);
   assert.deepEqual(await readdir(new URL('../../.github/workflows/', import.meta.url)), ['ci.yml']);
-  assert.match(version, /^2\.\d+\.\d+$/);
+  assert.match(version, /^3\.\d+\.\d+$/);
   assert.deepEqual(Object.keys(ci.jobs), ['ci']);
   assert.equal(
     ci.jobs.ci.uses,
@@ -47,12 +47,12 @@ test('the pipeline picks its runners, and nothing deploys or runs after a releas
   assert.doesNotMatch(text, /vars\.|runs-on|workflow_dispatch|schedule:|workflow_run/);
 });
 
-test('the shard runs exactly the files npm test runs, on Node 26', () => {
+test('the shard runs exactly the files npm test runs, on the pipeline default Node', () => {
   const inputs = ci.jobs.ci.with;
   assert.equal(inputs['test-glob'], 'test/integration/*.test.mjs');
   assert.ok(pkg.scripts.test.endsWith(` '${inputs['test-glob']}'`), pkg.scripts.test);
   assert.doesNotMatch(pkg.scripts.test, /NODE_OPTIONS/);
-  assert.equal(inputs['node-version'], '26');
+  assert.equal(inputs['node-version'], undefined);
   assert.equal(inputs.shards, 1);
 });
 
