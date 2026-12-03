@@ -23,7 +23,11 @@ test('CI is one caller of slicc-shared-web pipeline.yml, at the devDependency ve
 });
 
 test('CI runs on pull requests, merge groups and pushes to main, and cancels only a superseded pull request run', () => {
-  assert.deepEqual(ci.on, { pull_request: null, merge_group: null, push: { branches: ['main'] } });
+  assert.deepEqual(ci.on, {
+    pull_request: { types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] },
+    merge_group: null,
+    push: { branches: ['main'] },
+  });
   assert.deepEqual(ci.concurrency, {
     group: 'ci-${{ github.event.pull_request.number || github.ref }}',
     'cancel-in-progress': "${{ github.event_name == 'pull_request' }}",
