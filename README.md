@@ -1,5 +1,7 @@
 # slicc-scrub
 
+![Sliccy, a felt ice-cream cone in a bathtub, scrubs a big brass key](https://raw.githubusercontent.com/ai-ecoverse/slicc-scrub/main/docs/hero.webp)
+
 One scrubber for every place a SLICC secret could slip into a model's context: the vault's `forward` responses and model requests, the kernel's exec children, and slicc-agent's tool output. It replaces a secret's value, in every encoding below, before the text moves on. The design is §3.15 of `secrets-tokens-design.md` (revision 4) in slicc-agent-plan; this README is the spec of what's built.
 
 - **Zero runtime dependencies,** no DOM and no Node APIs, no `eval` and no generated code. It runs as-is in a browser frame, a worker, Node and the kernel.
